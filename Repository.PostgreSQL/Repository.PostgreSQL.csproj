@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Scripts\alt_finish.sql" />
+    <None Remove="Scripts\alt_other.sql" />
+    <None Remove="Scripts\alt_prepare.sql" />
+    <None Remove="Scripts\indexes.sql" />
+    <None Remove="Scripts\v0.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Scripts\alt_finish.sql" />
+    <EmbeddedResource Include="Scripts\alt_other.sql" />
+    <EmbeddedResource Include="Scripts\alt_prepare.sql" />
+    <EmbeddedResource Include="Scripts\indexes.sql" />
+    <EmbeddedResource Include="Scripts\v0.sql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.0.123" />
+    <PackageReference Include="NetTopologySuite.IO.PostGis" Version="2.1.0" />
+    <PackageReference Include="Npgsql" Version="6.0.5" />
+    <PackageReference Include="Npgsql.NetTopologySuite" Version="6.0.5" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Domain\Domain.csproj" />
+    <ProjectReference Include="..\Logging\Logging.csproj" />
+  </ItemGroup>
+
+</Project>
